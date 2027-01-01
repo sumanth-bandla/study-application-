@@ -19,7 +19,7 @@ export function GettingStarted() {
 
   const steps = [
     { icon: UserCog, title: 'Confirm your profile & goal', desc: 'College, branch, target role', done: !!data.profile.goal && data.profile.goal.length > 5, to: '/settings' },
-    { icon: BookOpen, title: 'Explore your 23 subjects', desc: 'CN, ML, Python, SQL and more', done: data.subjectOverrides && Object.keys(data.subjectOverrides).length > 0, to: '/subjects' },
+    { icon: BookOpen, title: 'Set your active subjects & priority', desc: 'Activate/deactivate and star priority', done: data.subjectOverrides && Object.keys(data.subjectOverrides).length > 0, to: '/subjects' },
     { icon: GraduationCap, title: 'Study your first topic', desc: 'Open a topic → Study → Mark studied', done: Object.values(data.topicProgress).some((p) => p.completed), to: '/subjects' },
     { icon: Timer, title: 'Start a 25-min focus session', desc: 'Pomodoro saves real study time', done: data.sessions.length > 0, to: '/timer' },
     { icon: Code2, title: 'Solve your first challenge', desc: 'Python / JavaScript / SQL in-browser', done: data.submissions.length > 0, to: '/practice' },
