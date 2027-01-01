@@ -1,0 +1,12 @@
+{
+  "name": "StudyOS — AI Study & Career Manager",
+  "short_name": "StudyOS",
+  "description": "AI-powered personal study, coding practice, revision, exam and career development system.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070b18",
+  "theme_color": "#6366f1",
+  "icons": [
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

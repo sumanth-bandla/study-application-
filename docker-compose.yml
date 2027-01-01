@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: studyos-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: studyos
+      POSTGRES_PASSWORD: studyos_password
+      POSTGRES_DB: studyos
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/migrations/001_initial.sql:/docker-entrypoint-initdb.d/001_initial.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U studyos -d studyos"]
+      interval: 8s
+      timeout: 5s
+      retries: 8
+
+  backend:
+    build: ./backend
+    container_name: studyos-backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://studyos:studyos_password@db:5432/studyos
+      JWT_SECRET: ${JWT_SECRET:-please-change-this-secret}
+      ENV: production
+      CORS_ORIGINS: http://localhost:8080,http://localhost:5173
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ENABLE_CODE_EXEC: "false"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build: ./frontend
+    container_name: studyos-frontend
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
