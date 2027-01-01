@@ -56,6 +56,9 @@ backend/data/
 backend/uploads/*
 !backend/uploads/.gitkeep
 
+# Vercel
+.vercel/
+
 # Misc
 .cache/
 tmp/
