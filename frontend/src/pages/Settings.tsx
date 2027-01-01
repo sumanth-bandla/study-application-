@@ -1,20 +1,31 @@
 import { useRef, useState } from 'react'
 import {
   User, Palette, Bell, BrainCircuit, Database, Download, Upload, RotateCcw,
-  ShieldCheck, KeyRound, CheckCircle2, AlertTriangle, Server, Trash2,
+  ShieldCheck, KeyRound, CheckCircle2, AlertTriangle, Server, Sparkles,
 } from 'lucide-react'
 import { useStore } from '@/store/StoreContext'
 import { Card, CardHeader, Button, Input, Textarea, Select, Toggle, Field, ConfirmModal, Badge } from '@/components/ui'
 import { downloadText, readFileAsText } from '@/lib/utils'
+import { buildDemoData } from '@/lib/seed'
 
 export default function Settings() {
-  const { data, mutate, exportData, importData, resetWorkspace, theme, toggleTheme } = useStore()
+  const { data, mutate, exportData, importData, resetWorkspace, replaceData, theme, toggleTheme } = useStore()
   const fileRef = useRef<HTMLInputElement>(null)
   const [confirmReset, setConfirmReset] = useState(false)
+  const [confirmSample, setConfirmSample] = useState(false)
   const [savedFlash, setSavedFlash] = useState('')
   const [importMsg, setImportMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [notifPerm, setNotifPerm] = useState(typeof Notification !== 'undefined' ? Notification.permission : 'unsupported')
   const [health, setHealth] = useState<string>('')
+
+  const loadSampleData = () => {
+    if (!data) return
+    const demo = buildDemoData()
+    // Keep the signed-in user's identity & preferences, replace activity data with the sample set.
+    replaceData({ ...demo, profile: data.profile, settings: data.settings, createdAt: data.createdAt })
+    setConfirmSample(false)
+    flash('Sample workspace loaded into your account')
+  }
 
   if (!data) return null
   const s = data.settings
@@ -189,8 +200,12 @@ export default function Settings() {
             <Button variant="secondary" icon={Download} onClick={onExport}>Export JSON backup</Button>
             <Button variant="secondary" icon={Upload} onClick={() => fileRef.current?.click()}>Import backup</Button>
             <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => onImportFile(e.target.files?.[0])} />
+            <Button variant="secondary" icon={Sparkles} onClick={() => setConfirmSample(true)}>Load sample data</Button>
             <Button variant="danger" icon={RotateCcw} onClick={() => setConfirmReset(true)}>Reset workspace</Button>
           </div>
+          <p className="mt-3 text-[11.5px] leading-5 text-slate-400">
+            “Load sample data” fills <b>this account’s own storage</b> with 35 days of demo activity (sessions, progress, quizzes, exams, projects) so every chart is populated — your login identity and settings are kept. Use Reset to return to an empty workspace.
+          </p>
           {importMsg && <p className={`mt-3 text-sm font-semibold ${importMsg.ok ? 'text-emerald-600' : 'text-rose-600'}`}>{importMsg.text}</p>}
           <div className="mt-5 grid gap-3 rounded-2xl border border-slate-200 p-4 text-xs leading-6 text-slate-500 dark:border-white/10 dark:text-slate-400 sm:grid-cols-3">
             <p><b className="text-slate-700 dark:text-slate-200">Storage:</b> all progress, sessions and settings live in this browser’s localStorage. Clearing site data removes it — export backups.</p>
@@ -207,6 +222,15 @@ export default function Settings() {
         title="Reset this workspace?"
         body="This replaces all current progress, sessions, notes and settings with a fresh workspace (or the demo dataset for the demo account). Export a backup first if needed."
         confirmText="Yes, reset everything"
+      />
+      <ConfirmModal
+        open={confirmSample}
+        onClose={() => setConfirmSample(false)}
+        onConfirm={loadSampleData}
+        title="Load sample data into this account?"
+        body="Your current activity (sessions, progress, quizzes, exams, notes) will be replaced by the 35-day sample dataset. Your name, email and settings stay unchanged. Export a backup first if you want to keep current data."
+        confirmText="Load sample data"
+        danger={false}
       />
     </div>
   )
