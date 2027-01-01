@@ -4,6 +4,7 @@ import { Sidebar } from '@/components/Sidebar'
 import { Topbar } from '@/components/Topbar'
 import { TimerDock } from '@/components/TimerDock'
 import { ReminderEngine } from '@/components/ReminderEngine'
+import { Onboarding } from '@/components/Onboarding'
 
 export default function Layout() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -27,6 +28,7 @@ export default function Layout() {
       </div>
 
       <TimerDock />
+      <Onboarding />
     </div>
   )
 }

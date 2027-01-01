@@ -12,6 +12,7 @@ import { useStore } from '@/store/StoreContext'
 import { Card, CardHeader, StatCard, Progress, Ring, Badge, Button } from '@/components/ui'
 import { Icon } from '@/components/Icon'
 import { Tilt } from '@/components/Tilt'
+import { GettingStarted } from '@/components/GettingStarted'
 import {
   dailySeries, weeklySeries, subjectMinutes, curriculumStats, streakInfo,
   codingStats, quizStats, revisionStats, upcomingExams, recommendations,
@@ -133,6 +134,9 @@ export default function Dashboard() {
           </div>
         </div>
       </Tilt>
+
+      {/* ============ GETTING STARTED (new accounts) ============ */}
+      <GettingStarted />
 
       {/* ============ STAT CARDS ============ */}
       <div className="grid grid-cols-2 gap-3.5 sm:gap-4 md:grid-cols-3 xl:grid-cols-6">
