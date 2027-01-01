@@ -26,6 +26,10 @@
 |---|---|
 | ![Dashboard](./docs/screenshots/01-dashboard.jpeg) | ![Login](./docs/screenshots/02-login.jpeg) |
 
+| First-run welcome for new accounts (sample data OR guided fresh start) |
+|---|
+| ![Onboarding](./docs/screenshots/15-onboarding.jpeg) |
+
 | Intelligent Planner | Subjects Hub |
 |---|---|
 | ![Planner](./docs/screenshots/03-planner.jpeg) | ![Subjects](./docs/screenshots/04-subjects.jpeg) |

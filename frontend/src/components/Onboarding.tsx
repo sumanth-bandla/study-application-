@@ -63,8 +63,8 @@ export function Onboarding() {
           <div className="relative flex items-center gap-3">
             <LogoMark size={48} />
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-indigo-200">Welcome to StudyOS</p>
-              <h2 className="font-display text-2xl font-bold sm:text-3xl">Your AI study ecosystem is ready{user?.name ? `, ${user.name.split(' ')[0]}` : ''} 🎓</h2>
+              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-indigo-200">Welcome to StudyOS{user?.name ? ` · ${user.name}` : ''}</p>
+              <h2 className="font-display text-2xl font-bold leading-tight sm:text-[32px]">Your AI study ecosystem is ready 🎓</h2>
             </div>
           </div>
           <p className="relative mt-3 max-w-xl text-sm leading-6 text-indigo-100">
